@@ -5,64 +5,92 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BEONE SPORTS - Hosen</title>
 <style>
-body { margin: 0; font-family: system-ui, Arial, sans-serif; background: #f4f4f6; color: #222; }
-header { position: sticky; top: 0; background: #fff; padding: 10px 12px 8px; box-shadow: 0 1px 4px #0002; z-index: 5; }
-header h1 { margin: 0 0 6px; font-size: 16px; }
-header h1 a { color: inherit; text-decoration: none; }
-.bar { display: flex; align-items: center; gap: 10px; }
-#q { flex: 1; min-width: 0; padding: 10px 12px; font-size: 16px; border: 1px solid #bbb; border-radius: 8px; box-sizing: border-box; }
-#count { font-size: 13px; color: #666; white-space: nowrap; }
-.scroller, .subnav { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 8px -12px 0; padding: 0 12px 2px; }
-.scroller::-webkit-scrollbar, .subnav::-webkit-scrollbar { display: none; }
-.nav { flex: 0 0 auto; display: inline-flex; align-items: center; min-height: 40px; border: 1px solid #bbb; background: #fff; border-radius: 20px; padding: 0 14px; font-size: 14px; color: #222; text-decoration: none; white-space: nowrap; }
-.nav.on { background: #222; color: #fff; border-color: #222; }
-.nav span, .sub span { opacity: 0.6; margin-left: 4px; }
-.sub { flex: 0 0 auto; min-height: 36px; border: 1px solid #ccc; background: #fafafa; border-radius: 18px; padding: 0 12px; font-size: 13px; cursor: pointer; white-space: nowrap; }
-.sub.on { background: #555; color: #fff; border-color: #555; }
-.hidden { display: none !important; }
-header.min h1, header.min #tabs, header.min #subs { display: none; }
-main { padding: 12px 10px 60px; }
-h2 { font-size: 16px; margin: 24px 0 10px; border-bottom: 2px solid #ddd; padding-bottom: 4px; }
-h2 .n { color: #888; font-weight: normal; font-size: 13px; }
-.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-.card { background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 1px 3px #0001; display: flex; flex-direction: column; }
-.card img.main { width: 100%; aspect-ratio: 1 / 1; object-fit: contain; background: #fafafa; display: block; }
-.thumbs { display: flex; gap: 6px; overflow-x: auto; padding: 8px 8px 0; scrollbar-width: none; }
-.thumbs img { flex: 0 0 46px; width: 46px; height: 46px; object-fit: contain; background: #fafafa; border: 2px solid transparent; border-radius: 6px; cursor: pointer; }
-.thumbs img.on { border-color: #222; }
-.card .t { font-size: 14px; line-height: 1.3; padding: 8px 10px 2px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.save { display: block; padding: 10px; min-height: 44px; box-sizing: border-box; font-size: 14px; font-weight: 600; color: #1a56db; text-decoration: none; }
-.save:active { background: #eef3ff; }
-.size { background: #fff; border-radius: 10px; padding: 10px 12px; margin-bottom: 14px; display: block; max-width: 100%; box-sizing: border-box; overflow-x: auto; box-shadow: 0 1px 3px #0001; }
-.size .sh { font-size: 13px; color: #666; margin-bottom: 6px; }
-.size table { border-collapse: collapse; font-size: 13px; }
-.size th, .size td { padding: 4px 8px; text-align: center; border-bottom: 1px solid #eee; }
-.size th { background: #f4f4f6; font-weight: 600; }
-.tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 12px 10px; }
-.tile { background: #fff; border-radius: 10px; padding: 16px 12px; box-shadow: 0 1px 3px #0001; color: #222; text-decoration: none; font-size: 15px; font-weight: 600; }
-.tile span { display: block; font-weight: normal; font-size: 13px; color: #666; margin-top: 4px; }
+:root { --paper:#f5f1e8; --card:#fffdf7; --ink:#1d1f1a; --pitch:#1f4d36; --line:#dcd4bf; --muted:#6b675c; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: system-ui, Arial, sans-serif; background: var(--paper); color: var(--ink); }
+button, input { font: inherit; }
+.top { position:fixed; top:0; left:0; right:0; height:56px; display:flex; align-items:center; gap:8px; padding:0 12px 0 4px; background: var(--pitch); color: var(--paper); z-index:20; }
+.burger { flex:0 0 auto; width:48px; height:48px; border:0; background:none; color:inherit; cursor:pointer; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:5px; border-radius:10px; }
+.burger span { display:block; width:22px; height:2px; background: currentColor; border-radius:2px; }
+.burger:focus-visible, .row:focus-visible, .sub:focus-visible, .sub-item:focus-visible, .save:focus-visible, .close:focus-visible, .drawer input:focus-visible { outline:2px solid var(--pitch); outline-offset:2px; }
+.brand { font-family: Georgia, 'Iowan Old Style', serif; font-weight:700; font-size:17px; color:inherit; text-decoration:none; white-space:nowrap; }
+.cur { margin-left:auto; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:14px; opacity:.8; }
+.scrim { position:fixed; inset:0; background: rgba(20,28,22,.45); opacity:0; pointer-events:none; transition: opacity .25s ease; z-index:30; }
+.scrim.open { opacity:1; pointer-events:auto; }
+.drawer { position:fixed; top:0; bottom:0; left:0; width:min(88vw, 360px); background: var(--card); transform: translateX(-102%); transition: transform .25s ease; z-index:40; display:flex; flex-direction:column; box-shadow: 4px 0 24px rgba(0,0,0,.18); }
+.drawer.open { transform:none; }
+.drawer-head { display:flex; gap:8px; padding:12px; border-bottom:1px solid var(--line); }
+.drawer input[type=search] { flex:1; min-width:0; padding:11px 12px; font-size:16px; border:1px solid var(--line); border-radius:10px; background:#fff; }
+.close { flex:0 0 auto; min-height:44px; padding:0 12px; border:1px solid var(--line); background:none; border-radius:10px; cursor:pointer; color:var(--ink); }
+.menu { overflow-y:auto; flex:1; padding:6px 0 24px; }
+.row { display:flex; align-items:center; justify-content:space-between; gap:10px; min-height:52px; padding:0 16px; color:var(--ink); text-decoration:none; font-family: Georgia, 'Iowan Old Style', serif; font-size:17px; border-left:3px solid transparent; }
+.row span, .sub span, .sub-item span { font-family: system-ui, Arial, sans-serif; font-size:13px; color:var(--muted); }
+.row.on { border-left-color: var(--pitch); color: var(--pitch); font-weight:700; }
+.row.on > span { color: var(--pitch); }
+.subs-menu { padding:2px 12px 10px 28px; display:flex; flex-direction:column; gap:2px; }
+.sub-item { display:flex; justify-content:space-between; align-items:center; min-height:40px; border:0; background:none; text-align:left; padding:0 8px; border-radius:8px; cursor:pointer; color:var(--ink); font-size:15px; }
+.sub-item.on { background: var(--pitch); color: var(--paper); }
+.sub-item.on span { color: var(--paper); opacity:.8; }
+.subnav { display:flex; gap:8px; overflow-x:auto; scrollbar-width:none; margin:0 -14px 14px; padding:2px 14px 4px; }
+.subnav::-webkit-scrollbar { display:none; }
+.sub { flex:0 0 auto; min-height:38px; border:1px solid var(--line); background: var(--card); color:var(--ink); border-radius:999px; padding:0 14px; font-size:14px; cursor:pointer; white-space:nowrap; }
+.sub span { margin-left:6px; }
+.sub.on { background: var(--pitch); border-color: var(--pitch); color: var(--paper); }
+.sub.on span { color: var(--paper); opacity:.8; }
+.hidden { display:none !important; }
+main { padding:72px 14px 64px; }
+.count { font-size:13px; color:var(--muted); margin:0 0 8px; }
+h2 { font-family: Georgia, 'Iowan Old Style', serif; font-weight:700; font-size:21px; line-height:1.25; margin:30px 0 12px; }
+h2 .n { font-family: system-ui, Arial, sans-serif; font-weight:normal; font-size:13px; color:var(--muted); margin-left:4px; }
+.grid { display:grid; grid-template-columns: repeat(2, 1fr); gap:12px; }
+.card { background: var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden; display:flex; flex-direction:column; }
+.card img.main { width:100%; aspect-ratio:1 / 1; object-fit:contain; background:#fff; display:block; }
+.thumbs { display:flex; gap:6px; overflow-x:auto; padding:8px 8px 0; scrollbar-width:none; }
+.thumbs img { flex:0 0 46px; width:46px; height:46px; object-fit:contain; background:#fff; border:2px solid transparent; border-radius:6px; cursor:pointer; }
+.thumbs img.on { border-color: var(--pitch); }
+.card .t { font-size:14px; line-height:1.3; padding:8px 10px 2px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+.save { display:block; padding:10px; min-height:44px; box-sizing:border-box; font-size:14px; font-weight:600; color: var(--pitch); text-decoration:none; }
+.save:active { background:#e9efe8; }
+.size { background: var(--card); border:1px solid var(--line); border-radius:12px; padding:10px 12px; margin-bottom:14px; max-width:100%; overflow-x:auto; }
+.size .sh { font-size:13px; color:var(--muted); margin-bottom:6px; }
+.size table { border-collapse:collapse; font-size:13px; }
+.size th, .size td { padding:4px 8px; text-align:center; border-bottom:1px solid #ece6d6; }
+.size th { font-weight:600; background: var(--paper); }
+.tiles { display:grid; grid-template-columns: 1fr; gap:12px; }
+.tile { background: var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 16px; color:var(--ink); text-decoration:none; font-family: Georgia, 'Iowan Old Style', serif; font-size:20px; font-weight:700; }
+.tile span { display:block; font-family: system-ui, Arial, sans-serif; font-weight:normal; font-size:13px; color:var(--muted); margin-top:4px; }
 @media (min-width: 700px) {
-  header { padding: 12px 20px 10px; }
-  header h1 { font-size: 20px; }
-  .scroller, .subnav { flex-wrap: wrap; overflow: visible; margin: 0; padding: 0; }
-  #tabs { margin-top: 10px; }
-  #subs { margin-top: 8px; }
-  main { padding: 16px 20px 60px; }
-  .grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
-  .tiles { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); padding: 20px; }
+  main { padding:84px 24px 64px; }
+  .grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap:14px; }
+  .tiles { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
 }
+@media (prefers-reduced-motion: reduce) { .drawer, .scrim { transition: none; } }
 </style>
 </head>
 <body>
-<header><h1><a href="index.html">BEONE SPORTS</a> - Hosen</h1><div class="bar"><input id="q" type="search" placeholder="Suche nach Produkt oder Kollektion"><span id="count">17 Produkte</span></div><div id="tabs" class="scroller"><a class="nav" href="trikots.html">Trikots<span>4116</span></a><a class="nav" href="schuhe.html">Schuhe<span>249</span></a><a class="nav" href="derschutze.html">Derschutze<span>199</span></a><a class="nav" href="mertra.html">Mertra<span>294</span></a><a class="nav" href="jacken.html">Jacken &amp; Sets<span>203</span></a><a class="nav" href="shirts.html">T-Shirts &amp; Hemden<span>292</span></a><a class="nav on" href="hosen.html">Hosen<span>17</span></a><a class="nav" href="zubehoer.html">Mützen &amp; Zubehör<span>78</span></a><a class="nav" href="ultra.html">Ultra<span>60</span></a><a class="nav" href="kickback.html">Kickback Marken<span>1180</span></a><a class="nav" href="yupoo.html">Yupoo weitere<span>121</span></a></div><div id="subs"><div class="subnav"><button class="sub on" data-sub="all">Alle<span>17</span></button><button class="sub" data-sub="Hosen">Hosen<span>17</span></button></div></div></header>
-<main><section data-section data-tab="hosen" data-sub="Hosen"><h2 id="trikots2-hosen-Hosen">Trikots 2 (Hosen) <span class="n">(17)</span></h2><div class="grid"><div class="card" data-title="Ajax Shorts" data-search="ajax shorts trikots2"><img class="main" loading="lazy" src="trikots2/images/tk1409.jpg" alt="Ajax Shorts"><div class="t">Ajax Shorts</div><a class="save" href="#">Foto speichern</a></div><div class="card" data-title="Argentinien Shorts" data-search="argentinien shorts trikots2"><img class="main" loading="lazy" src="trikots2/images/tk1420.jpg" alt="Argentinien Shorts"><div class="t">Argentinien Shorts</div><a class="save" href="#">Foto speichern</a></div><div class="card" data-title="Arsenal Shorts" data-search="arsenal shorts trikots2"><img class="main" loading="lazy" src="trikots2/images/tk1410.jpg" alt="Arsenal Shorts"><div class="t">Arsenal Shorts</div><a class="save" href="#">Foto speichern</a></div><div class="card" data-title="Brasilien Shorts" data-search="brasilien shorts trikots2"><img class="main" loading="lazy" src="trikots2/images/tk1421.jpg" alt="Brasilien Shorts"><div class="t">Brasilien Shorts</div><a class="save" href="#">Foto speichern</a></div><div class="card" data-title="Chelsea Shorts" data-search="chelsea shorts trikots2"><img class="main" loading="lazy" src="trikots2/images/tk1412.jpg" alt="Chelsea Shorts"><div class="t">Chelsea Shorts</div><a class="save" href="#">Foto speichern</a></div><div class="card" data-title="Deutschland Shorts" data-search="deutschland shorts trikots2"><img class="main" loading="lazy" src="trikots2/images/tk1422.jpg" alt="Deutschland Shorts"><div class="t">Deutschland Shorts</div><a class="save" href="#">Foto speichern</a></div><div class="card" data-title="England Shorts" data-search="england shorts trikots2"><img class="main" loading="lazy" src="trikots2/images/tk1423.jpg" alt="England Shorts"><div class="t">England Shorts</div><a class="save" href="#">Foto speichern</a></div><div class="card" data-title="FC Barcelona Shorts" data-search="fc barcelona shorts trikots2"><img class="main" loading="lazy" src="trikots2/images/tk1411.jpg" alt="FC Barcelona Shorts"><div class="t">FC Barcelona Shorts</div><a class="save" href="#">Foto speichern</a></div><div class="card" data-title="Frankreich Shorts" data-search="frankreich shorts trikots2"><img class="main" loading="lazy" src="trikots2/images/tk1424.jpg" alt="Frankreich Shorts"><div class="t">Frankreich Shorts</div><a class="save" href="#">Foto speichern</a></div><div class="card" data-title="Inter Miami Shorts" data-search="inter miami shorts trikots2"><img class="main" loading="lazy" src="trikots2/images/tk1413.jpg" alt="Inter Miami Shorts"><div class="t">Inter Miami Shorts</div><a class="save" href="#">Foto speichern</a></div><div class="card" data-title="Juventus Shorts" data-search="juventus shorts trikots2"><img class="main" loading="lazy" src="trikots2/images/tk1414.jpg" alt="Juventus Shorts"><div class="t">Juventus Shorts</div><a class="save" href="#">Foto speichern</a></div><div class="card" data-title="Liverpool Shorts" data-search="liverpool shorts trikots2"><img class="main" loading="lazy" src="trikots2/images/tk1415.jpg" alt="Liverpool Shorts"><div class="t">Liverpool Shorts</div><a class="save" href="#">Foto speichern</a></div><div class="card" data-title="Manchester United Shorts" data-search="manchester united shorts trikots2"><img class="main" loading="lazy" src="trikots2/images/tk1416.jpg" alt="Manchester United Shorts"><div class="t">Manchester United Shorts</div><a class="save" href="#">Foto speichern</a></div><div class="card" data-title="Marseille Shorts" data-search="marseille shorts trikots2"><img class="main" loading="lazy" src="trikots2/images/tk1417.jpg" alt="Marseille Shorts"><div class="t">Marseille Shorts</div><a class="save" href="#">Foto speichern</a></div><div class="card" data-title="Portugal Shorts" data-search="portugal shorts trikots2"><img class="main" loading="lazy" src="trikots2/images/tk1425.jpg" alt="Portugal Shorts"><div class="t">Portugal Shorts</div><a class="save" href="#">Foto speichern</a></div><div class="card" data-title="PSG Shorts" data-search="psg shorts trikots2"><img class="main" loading="lazy" src="trikots2/images/tk1418.jpg" alt="PSG Shorts"><div class="t">PSG Shorts</div><a class="save" href="#">Foto speichern</a></div><div class="card" data-title="Real Madrid Shorts" data-search="real madrid shorts trikots2"><img class="main" loading="lazy" src="trikots2/images/tk1419.jpg" alt="Real Madrid Shorts"><div class="t">Real Madrid Shorts</div><a class="save" href="#">Foto speichern</a></div></div></section></main>
+<header class="top"><button class="burger" aria-label="Kategorien öffnen" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button><a class="brand" href="index.html">Beone Sports</a><span class="cur">Hosen</span></header>
+<div id="scrim" class="scrim"></div>
+<nav id="drawer" class="drawer" aria-label="Kategorien"><div class="drawer-head"><input id="q" type="search" placeholder="Suche nach Produkt oder Kollektion"><button class="close" type="button">Schließen</button></div><div class="menu"><a class="row" href="index.html">Übersicht <span>6809</span></a><a class="row" href="trikots.html">Trikots <span>4116</span></a><a class="row" href="schuhe.html">Schuhe <span>249</span></a><a class="row" href="derschutze.html">Derschutze <span>199</span></a><a class="row" href="mertra.html">Mertra <span>294</span></a><a class="row" href="jacken.html">Jacken &amp; Sets <span>203</span></a><a class="row" href="shirts.html">T-Shirts &amp; Hemden <span>292</span></a><a class="row on" href="hosen.html">Hosen <span>17</span></a><div class="subs-menu"><button class="sub-item on" data-sub="all">Alle<span>17</span></button><button class="sub-item" data-sub="Hosen">Hosen<span>17</span></button></div><a class="row" href="zubehoer.html">Mützen &amp; Zubehör <span>78</span></a><a class="row" href="ultra.html">Ultra <span>60</span></a><a class="row" href="kickback.html">Kickback Marken <span>1180</span></a><a class="row" href="yupoo.html">Yupoo weitere <span>121</span></a></div></nav>
+<main><p class="count" id="count">17 Produkte</p><div class="subnav"><button class="sub on" data-sub="all">Alle<span>17</span></button><button class="sub" data-sub="Hosen">Hosen<span>17</span></button></div><section data-section data-tab="hosen" data-sub="Hosen"><h2 id="trikots2-hosen-Hosen">Trikots 2 (Hosen) <span class="n">(17)</span></h2><div class="grid"><div class="card" data-title="Ajax Shorts" data-search="ajax shorts trikots2"><img class="main" loading="lazy" src="trikots2/images/tk1409.jpg" alt="Ajax Shorts"><div class="t">Ajax Shorts</div><a class="save" href="#">Foto speichern</a></div><div class="card" data-title="Argentinien Shorts" data-search="argentinien shorts trikots2"><img class="main" loading="lazy" src="trikots2/images/tk1420.jpg" alt="Argentinien Shorts"><div class="t">Argentinien Shorts</div><a class="save" href="#">Foto speichern</a></div><div class="card" data-title="Arsenal Shorts" data-search="arsenal shorts trikots2"><img class="main" loading="lazy" src="trikots2/images/tk1410.jpg" alt="Arsenal Shorts"><div class="t">Arsenal Shorts</div><a class="save" href="#">Foto speichern</a></div><div class="card" data-title="Brasilien Shorts" data-search="brasilien shorts trikots2"><img class="main" loading="lazy" src="trikots2/images/tk1421.jpg" alt="Brasilien Shorts"><div class="t">Brasilien Shorts</div><a class="save" href="#">Foto speichern</a></div><div class="card" data-title="Chelsea Shorts" data-search="chelsea shorts trikots2"><img class="main" loading="lazy" src="trikots2/images/tk1412.jpg" alt="Chelsea Shorts"><div class="t">Chelsea Shorts</div><a class="save" href="#">Foto speichern</a></div><div class="card" data-title="Deutschland Shorts" data-search="deutschland shorts trikots2"><img class="main" loading="lazy" src="trikots2/images/tk1422.jpg" alt="Deutschland Shorts"><div class="t">Deutschland Shorts</div><a class="save" href="#">Foto speichern</a></div><div class="card" data-title="England Shorts" data-search="england shorts trikots2"><img class="main" loading="lazy" src="trikots2/images/tk1423.jpg" alt="England Shorts"><div class="t">England Shorts</div><a class="save" href="#">Foto speichern</a></div><div class="card" data-title="FC Barcelona Shorts" data-search="fc barcelona shorts trikots2"><img class="main" loading="lazy" src="trikots2/images/tk1411.jpg" alt="FC Barcelona Shorts"><div class="t">FC Barcelona Shorts</div><a class="save" href="#">Foto speichern</a></div><div class="card" data-title="Frankreich Shorts" data-search="frankreich shorts trikots2"><img class="main" loading="lazy" src="trikots2/images/tk1424.jpg" alt="Frankreich Shorts"><div class="t">Frankreich Shorts</div><a class="save" href="#">Foto speichern</a></div><div class="card" data-title="Inter Miami Shorts" data-search="inter miami shorts trikots2"><img class="main" loading="lazy" src="trikots2/images/tk1413.jpg" alt="Inter Miami Shorts"><div class="t">Inter Miami Shorts</div><a class="save" href="#">Foto speichern</a></div><div class="card" data-title="Juventus Shorts" data-search="juventus shorts trikots2"><img class="main" loading="lazy" src="trikots2/images/tk1414.jpg" alt="Juventus Shorts"><div class="t">Juventus Shorts</div><a class="save" href="#">Foto speichern</a></div><div class="card" data-title="Liverpool Shorts" data-search="liverpool shorts trikots2"><img class="main" loading="lazy" src="trikots2/images/tk1415.jpg" alt="Liverpool Shorts"><div class="t">Liverpool Shorts</div><a class="save" href="#">Foto speichern</a></div><div class="card" data-title="Manchester United Shorts" data-search="manchester united shorts trikots2"><img class="main" loading="lazy" src="trikots2/images/tk1416.jpg" alt="Manchester United Shorts"><div class="t">Manchester United Shorts</div><a class="save" href="#">Foto speichern</a></div><div class="card" data-title="Marseille Shorts" data-search="marseille shorts trikots2"><img class="main" loading="lazy" src="trikots2/images/tk1417.jpg" alt="Marseille Shorts"><div class="t">Marseille Shorts</div><a class="save" href="#">Foto speichern</a></div><div class="card" data-title="Portugal Shorts" data-search="portugal shorts trikots2"><img class="main" loading="lazy" src="trikots2/images/tk1425.jpg" alt="Portugal Shorts"><div class="t">Portugal Shorts</div><a class="save" href="#">Foto speichern</a></div><div class="card" data-title="PSG Shorts" data-search="psg shorts trikots2"><img class="main" loading="lazy" src="trikots2/images/tk1418.jpg" alt="PSG Shorts"><div class="t">PSG Shorts</div><a class="save" href="#">Foto speichern</a></div><div class="card" data-title="Real Madrid Shorts" data-search="real madrid shorts trikots2"><img class="main" loading="lazy" src="trikots2/images/tk1419.jpg" alt="Real Madrid Shorts"><div class="t">Real Madrid Shorts</div><a class="save" href="#">Foto speichern</a></div></div></section></main>
 <script>
 const q = document.getElementById('q');
 const count = document.getElementById('count');
 const TOTAL = 17;
+const drawer = document.getElementById('drawer');
+const scrim = document.getElementById('scrim');
+const burger = document.querySelector('.burger');
 let sub = 'all';
+function setDrawer(open) {
+  drawer.classList.toggle('open', open);
+  scrim.classList.toggle('open', open);
+  burger.setAttribute('aria-expanded', String(open));
+}
+burger.addEventListener('click', () => setDrawer(!drawer.classList.contains('open')));
+document.querySelector('.close').addEventListener('click', () => setDrawer(false));
+scrim.addEventListener('click', () => setDrawer(false));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') setDrawer(false); });
 function apply() {
-  const term = q.value.trim().toLowerCase();
+  const term = q ? q.value.trim().toLowerCase() : '';
   let shown = 0;
   document.querySelectorAll('[data-section]').forEach(s => {
     const subOk = sub === 'all' || s.dataset.sub === sub;
@@ -78,12 +106,20 @@ function apply() {
   if (count) count.textContent = shown + ' von ' + TOTAL + ' Produkten';
 }
 if (q) q.addEventListener('input', apply);
-document.querySelectorAll('.sub').forEach(b => b.addEventListener('click', () => {
-  sub = b.dataset.sub;
-  document.querySelectorAll('.sub').forEach(x => x.classList.toggle('on', x === b));
+function selectSub(name) {
+  sub = name;
+  document.querySelectorAll('.sub, .sub-item').forEach(x => x.classList.toggle('on', x.dataset.sub === name));
   apply();
+}
+document.querySelectorAll('.sub, .sub-item').forEach(b => b.addEventListener('click', () => {
+  selectSub(b.dataset.sub);
+  setDrawer(false);
   window.scrollTo({ top: 0 });
 }));
+if (location.hash.startsWith('#sub=')) {
+  const name = decodeURIComponent(location.hash.slice(5));
+  if ([...document.querySelectorAll('.sub')].some(x => x.dataset.sub === name)) selectSub(name);
+}
 function setMain(t) {
   const c = t.closest('.card');
   c.querySelector('.main').src = t.src;
@@ -96,14 +132,6 @@ document.addEventListener('pointerdown', e => {
   a.href = c.querySelector('.main').src;
   a.download = c.dataset.title + '.jpg';
 });
-let lastY = 0;
-const hdr = document.querySelector('header');
-window.addEventListener('scroll', () => {
-  const y = window.scrollY;
-  if (y > lastY + 8 && y > 160) hdr.classList.add('min');
-  else if (y < lastY - 8 || y < 160) hdr.classList.remove('min');
-  lastY = y;
-}, { passive: true });
 </script>
 </body>
 </html>
