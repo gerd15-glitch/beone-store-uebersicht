@@ -100,7 +100,7 @@ function apply() {
   const term = q ? q.value.trim().toLowerCase() : '';
   let shown = 0;
   document.querySelectorAll('[data-section]').forEach(s => {
-    const subOk = sub === 'all' || s.dataset.sub === sub;
+    const subOk = sub === 'all' || s.dataset.sub === sub || s.dataset.sub.startsWith(sub + ' / ');
     let n = 0;
     s.querySelectorAll('.card').forEach(c => {
       const ok = !term || c.dataset.search.includes(term);
@@ -116,8 +116,7 @@ if (q) q.addEventListener('input', apply);
 function selectSub(name) {
   sub = name;
   document.querySelectorAll('.sub, .sub-item').forEach(x => x.classList.toggle('on', x.dataset.sub === name));
-  const child = document.getElementById('child');
-  if (child) child.hidden = !(name === 'Beste Trikots' || [...child.querySelectorAll('.sub')].some(x => x.dataset.sub === name));
+  document.querySelectorAll('.lvl').forEach(r => { const p = r.dataset.parent; r.hidden = !(p === '' || (name !== 'all' && (name === p || name.startsWith(p + ' / ')))); });
   apply();
 }
 document.querySelectorAll('.sub, .sub-item').forEach(b => b.addEventListener('click', () => {
